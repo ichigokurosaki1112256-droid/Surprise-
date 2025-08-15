@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise Gift</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🎁 Tap the gift to reveal your surprise!</h1>
+<div class="gift-box" id="gift"></div>
+<div class="message" id="message">💌 Congratulations Dear Juniors For Choosing BernHardt<br>Wish you a very good luck for the next 2 years<br>A Little Gesture Of Support From The IT Team.</div>
+
+<audio id="music" src="music.mp3" preload="auto"></audio>
+<canvas id="confetti"></canvas>
+<canvas id="particles"></canvas>
+
+<script>
+// Gift and Message
+const gift = document.getElementById('gift');
+const message = document.getElementById('message');
+const music = document.getElementById('music');
+
+// Confetti Canvas
+const confettiCanvas = document.getElementById('confetti');
+const confCtx = confettiCanvas.getContext('2d');
+
+// Floating Particles Canvas
+const particlesCanvas = document.getElementById('particles');
+const particlesCtx = particlesCanvas.getContext('2d');
+
+function resizeCanvas(){
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    particlesCanvas.width = window.innerWidth;
+    particlesCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// Floating sparkles particles
+let particles = [];
+for(let i=0;i<100;i++){
+    particles.push({
+        x: Math.random()*particlesCanvas.width,
+        y: Math.random()*particlesCanvas.height,
+        r: Math.random()*2+1,
+        dx: (Math.random()-0.5)*0.5,
+        dy: (Math.random()-0.5)*0.5,
+        color: `hsla(${Math.random()*360},100%,80%,0.8)`
+    });
+}
+
+function drawParticles(){
+    particlesCtx.clearRect(0,0,particlesCanvas.width,particlesCanvas.height);
+    particles.forEach(p=>{
+        particlesCtx.beginPath();
+        particlesCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        particlesCtx.fillStyle=p.color;
+        particlesCtx.fill();
+    });
+}
+
+function updateParticles(){
+    particles.forEach(p=>{
+        p.x += p.dx;
+        p.y += p.dy;
+        if(p.x>particlesCanvas.width) p.x=0;
+        if(p.x<0) p.x=particlesCanvas.width;
+        if(p.y>particlesCanvas.height) p.y=0;
+        if(p.y<0) p.y=particlesCanvas.height;
+    });
+}
+
+function animateParticles(){
+    drawParticles();
+    updateParticles();
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// Confetti burst
+let confetti = [];
+function createConfetti(count){
+    for(let i=0;i<count;i++){
+        confetti.push({
+            x: Math.random()*confettiCanvas.width,
+            y: Math.random()*confettiCanvas.height/2,
+            r: Math.random()*4+2,
+            dx: Math.random()*6-3,
+            dy: Math.random()*4+2,
+            color: `hsl(${Math.random()*360},100%,50%)`
+        });
+    }
+}
+
+function drawConfetti(){
+    confCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+    confetti.forEach(c=>{
+        confCtx.beginPath();
+        confCtx.arc(c.x,c.y,c.r,0,Math.PI*2);
+        confCtx.fillStyle=c.color;
+        confCtx.fill();
+    });
+}
+
+function updateConfetti(){
+    confetti.forEach(c=>{
+        c.x+=c.dx;
+        c.y+=c.dy;
+        if(c.y>confettiCanvas.height) c.y=-10;
+    });
+}
+
+function animateConfetti(){
+    drawConfetti();
+    updateConfetti();
+    if(confetti.length>0) requestAnimationFrame(animateConfetti);
+}
+
+// Gift click
+gift.addEventListener('click',()=>{
+    if(!gift.classList.contains('open')){
+        gift.classList.add('open');
+        setTimeout(()=>{
+            message.style.display='block';
+            createConfetti(200);
+            animateConfetti();
+            music.play();
+        },500);
+    }
+});
+</script>
+
+</body>
+</html>

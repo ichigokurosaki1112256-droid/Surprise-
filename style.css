@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+body{
+    font-family: 'Poppins', sans-serif;
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg,#1a1c2c,#3a1c71);
+    color:#fff;
+}
+
+h1{
+    font-size:1.8rem;
+    text-align:center;
+    margin-bottom:30px;
+    text-shadow:0 0 8px #ff2e63,0 0 20px #ff2e63;
+}
+
+.gift-box{
+    width:220px;
+    height:220px;
+    background-image:url('gift-closed.png');
+    background-size:cover;
+    cursor:pointer;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(255,255,255,0.3);
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.gift-box:hover{
+    transform: scale(1.08) rotateY(5deg);
+    box-shadow:0 15px 35px rgba(255,255,255,0.6);
+}
+
+.gift-box.open{
+    transform: scale(1.15) rotateY(15deg);
+    background-image:url('gift-open.png');
+}
+
+.message{
+    display:none;
+    margin-top:25px;
+    font-size:24px;
+    text-align:center;
+    color:#fff;
+    text-shadow:0 0 10px #ff2e63,0 0 20px #ff2e63,0 0 30px #ff2e63;
+    animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
